@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoobee Colleges - Student Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .logo-section p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: #764ba2;
+        }
+
+        .main-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            min-height: 500px;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .student-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .student-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .profile-pic {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #667eea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .student-info h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .student-info .student-id {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .student-details {
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .detail-item strong {
+            color: #333;
+        }
+
+        .campus-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 15px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+
+        .classifieds-section {
+            display: none;
+        }
+
+        .classifieds-section.active {
+            display: block;
+        }
+
+        .add-classified-btn {
+            padding: 15px 30px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .add-classified-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .classifieds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .classified-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .classified-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .classified-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .classified-title {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .classified-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .classified-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        .contact-seller-btn {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .contact-seller-btn:hover {
+            background: #764ba2;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #764ba2;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #999;
+            font-size: 1.2em;
+            padding: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .students-grid,
+            .classifieds-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-section h1 {
+                font-size: 1.5em;
+            }
+
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>🎓 Yoobee Colleges</h1>
+                    <p>Student Portal - Auckland & Christchurch</p>
+                </div>
+                <nav>
+                    <button class="nav-btn active" onclick="showSection('students')">Students</button>
+                    <button class="nav-btn" onclick="showSection('classifieds')">Classifieds</button>
+                </nav>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Students Section -->
+            <div id="students-section">
+                <div class="search-section">
+                    <input type="text" class="search-bar" id="searchBar" placeholder="🔍 Search by name, email, contact number, or student ID...">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterCampus('all')">All Campuses</button>
+                        <button class="filter-btn" onclick="filterCampus('auckland')">Auckland City</button>
+                        <button class="filter-btn" onclick="filterCampus('christchurch')">Christchurch</button>
+                    </div>
+                </div>
+                <div class="students-grid" id="studentsGrid"></div>
+            </div>
+
+            <!-- Classifieds Section -->
+            <div id="classifieds-section" class="classifieds-section">
+                <button class="add-classified-btn" onclick="openClassifiedModal()">+ Post New Ad</button>
+                <div class="classifieds-grid" id="classifiedsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Detail Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('studentModal')">&times;</button>
+            <div id="studentModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Classified Form Modal -->
+    <div class="modal" id="classifiedModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('classifiedModal')">&times;</button>
+            <h2 style="margin-bottom: 25px; color: #667eea;">Post a Classified Ad</h2>
+            <form id="classifiedForm">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="adTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="adCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books">Books & Study Materials</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Housing">Housing & Accommodation</option>
+                        <option value="Services">Services</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (NZD) *</label>
+                    <input type="number" id="adPrice" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea id="adDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="adPoster" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Email *</label>
+                    <input type="email" id="adContact" required>
+                </div>
+                <button type="submit" class="submit-btn">Post Ad</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sample student data
+        let students = [
+            {
+                id: 'YB001234',
+                firstName: 'Emma',
+                lastName: 'Wilson',
+                email: 'emma.wilson@yoobee.ac.nz',
+                contact: '+64 21 123 4567',
+                campus: 'auckland',
+                campusName: 'Auckland City Campus',
+                education: 'Bachelor of Creative Technologies',
+                experience: 'Intern at Digital Design Studio (6 months)',
+                year: '3rd Year'
+            },
+            {
+                id: 'YB002345',
+                firstName: 'James',
+                lastName: 'Thompson',
+                email: 'james.thompson@yoobee.ac.nz',
+                contact: '+64 21 234 5678',
+                campus: 'christchurch',
+                campusName: 'Christchurch Campus',
+                education: 'Diploma in Web Development',
+                experience: 'Freelance Web Developer (1 year)',
+                year: '2nd Year'
+            },
+            {
+                id: 'YB003456',
+                firstName: 'Sophie',
+                lastName: 'Chen',
+                email: 'sophie.chen@yoobee.ac.nz',
+                contact: '+64 21 345 6789',
+                campus: 'auckland',
+                campusName: 'Auckland City Campus',
+                education: 'Bachelor of Animation & VFX',
+                experience: 'Animation Assistant at Local Studio (3 months)',
+                year: '1st Year'
+            },
+            {
+                id: 'YB004567',
+                firstName: 'Michael',
+                lastName: 'Brown',
+                email: 'michael.brown@yoobee.ac.nz',
+                contact: '+64 21 456 7890',
+                campus: 'christchurch',
+                campusName: 'Christchurch Campus',
+                education: 'Diploma in Game Development',
+                experience: 'No prior experience',
+                year: '1st Year'
+            },
+            {
+                id: 'YB005678',
+                firstName: 'Olivia',
+                lastName: 'Martinez',
+                email: 'olivia.martinez@yoobee.ac.nz',
+                contact: '+64 21 567 8901',
+                campus: 'auckland',
+                campusName: 'Auckland City Campus',
+                education: 'Bachelor of Graphic Design',
+                experience: 'Graphic Designer at Marketing Agency (2 years)',
+                year: '3rd Year'
+            },
+            {
+                id: 'YB006789',
+                firstName: 'Daniel',
+                lastName: 'Lee',
+                email: 'daniel.lee@yoobee.ac.nz',
+                contact: '+64 21 678 9012',
+                campus: 'christchurch',
+                campusName: 'Christchurch Campus',
+                education: 'Diploma in Digital Media',
+                experience: 'Social Media Manager for Small Business (1 year)',
+                year: '2nd Year'
+            }
+        ];
+
+        // Sample classifieds data
+        let classifieds = [
+            {
+                id: 1,
+                title: 'MacBook Pro 2021 - Excellent Condition',
+                category: 'Electronics',
+                price: 1500,
+                description: 'Selling my MacBook Pro 13" 2021 model. 8GB RAM, 256GB SSD. Perfect for design and development work. Includes original charger and box.',
+                poster: 'Emma Wilson',
+                contact: 'emma.wilson@yoobee.ac.nz',
+                date: '2025-10-20'
+            },
+            {
+                id: 2,
+                title: 'Graphic Design Textbooks Bundle',
+                category: 'Books',
+                price: 80,
+                description: 'Complete set of graphic design textbooks from first year. Great condition, minimal highlighting. Includes "The Elements of Design" and more.',
+                poster: 'James Thompson',
+                contact: 'james.thompson@yoobee.ac.nz',
+                date: '2025-10-18'
+            },
+            {
+                id: 3,
+                title: 'Study Desk with Chair',
+                category: 'Furniture',
+                price: 120,
+                description: 'Wooden study desk with matching chair. Great for students. Pick up only from Auckland City Campus area.',
+                poster: 'Sophie Chen',
+                contact: 'sophie.chen@yoobee.ac.nz',
+                date: '2025-10-15'
+            }
+        ];
+
+        let currentCampusFilter = 'all';
+
+        // Initialize
+        displayStudents(students);
+        displayClassifieds();
+
+        // Search functionality
+        document.getElementById('searchBar').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = students.filter(student => {
+                return student.firstName.toLowerCase().includes(searchTerm) ||
+                       student.lastName.toLowerCase().includes(searchTerm) ||
+                       student.email.toLowerCase().includes(searchTerm) ||
+                       student.contact.includes(searchTerm) ||
+                       student.id.toLowerCase().includes(searchTerm);
+            });
+            displayStudents(filtered);
+        });
+
+        function displayStudents(studentsToShow) {
+            const grid = document.getElementById('studentsGrid');
+            
+            // Apply campus filter
+            const filtered = currentCampusFilter === 'all' 
+                ? studentsToShow 
+                : studentsToShow.filter(s => s.campus === currentCampusFilter);
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="no-results">No students found</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(student => `
+                <div class="student-card" onclick="showStudentDetail('${student.id}')">
+                    <div class="student-header">
+                        <div class="profile-pic">${student.firstName[0]}${student.lastName[0]}</div>
+                        <div class="student-info">
+                            <h3>${student.firstName} ${student.lastName}</h3>
+                            <div class="student-id">${student.id}</div>
+                        </div>
+                    </div>
+                    <div class="student-details">
+                        <div class="detail-item">
+                            <strong>📧</strong> ${student.email}
+                        </div>
+                        <div class="detail-item">
+                            <strong>📱</strong> ${student.contact}
+                        </div>
+                        <div class="detail-item">
+                            <strong>🎓</strong> ${student.year}
+                        </div>
+                        <span class="campus-badge">${student.campusName}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCampus(campus) {
+            currentCampusFilter = campus;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Re-run search
+            const searchTerm = document.getElementById('searchBar').value.toLowerCase();
+            const filtered = students.filter(student => {
+                return student.firstName.toLowerCase().includes(searchTerm) ||
+                       student.lastName.toLowerCase().includes(searchTerm) ||
+                       student.email.toLowerCase().includes(searchTerm) ||
+                       student.contact.includes(searchTerm) ||
+                       student.id.toLowerCase().includes(searchTerm);
+            });
+            displayStudents(filtered);
+        }
+
+        function showStudentDetail(id) {
+            const student = students.find(s => s.id === id);
+            const modal = document.getElementById('studentModal');
+            const content = document.getElementById('studentModalContent');
+            
+            content.innerHTML = `
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div class="profile-pic" style="width: 100px; height: 100px; font-size: 2.5em; margin: 0 auto 15px;">
+                        ${student.firstName[0]}${student.lastName[0]}
+                    </div>
+                    <h2 style="color: #667eea; margin-bottom: 5px;">${student.firstName} ${student.lastName}</h2>
+                    <p style="color: #666;">${student.id}</p>
+                </div>
+                <div style="line-height: 2;">
+                    <p><strong>Email:</strong> ${student.email}</p>
+                    <p><strong>Contact:</strong> ${student.contact}</p>
+                    <p><strong>Campus:</strong> ${student.campusName}</p>
+                    <p><strong>Education:</strong> ${student.education}</p>
+                    <p><strong>Year:</strong> ${student.year}</p>
+                    <p><strong>Experience:</strong> ${student.experience}</p>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function displayClassifieds() {
+            const grid = document.getElementById('classifiedsGrid');
+            
+            if (classifieds.length === 0) {
+                grid.innerHTML = '<div class="no-results">No ads posted yet. Be the first!</div>';
+                return;
+            }
+
+            grid.innerHTML = classifieds.map(ad => `
+                <div class="classified-card">
+                    <div class="classified-header">
+                        <div class="classified-title">${ad.title}</div>
+                        <div class="price-tag">$${ad.price}</div>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <span style="background: #f0f0f0; padding: 5px 10px; border-radius: 5px; font-size: 0.85em; color: #666;">
+                            ${ad.category}
+                        </span>
+                    </div>
+                    <div class="classified-description">${ad.description}</div>
+                    <div class="classified-meta">
+                        <span>Posted by ${ad.poster}</span>
+                        <button class="contact-seller-btn" onclick="contactSeller('${ad.contact}')">Contact</button>
+                    </div>
+                    <div style="text-align: right; margin-top: 10px; font-size: 0.8em; color: #999;">
+                        ${new Date(ad.date).toLocaleDateString()}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function contactSeller(email) {
+            window.location.href = `mailto:${email}`;
+        }
+
+        function showSection(section) {
+            // Update active nav button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide sections
+            if (section === 'students') {
+                document.getElementById('students-section').style.display = 'block';
+                document.getElementById('classifieds-section').classList.remove('active');
+            } else {
+                document.getElementById('students-section').style.display = 'none';
+                document.getElementById('classifieds-section').classList.add('active');
+            }
+        }
+
+        function openClassifiedModal() {
+            document.getElementById('classifiedModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            if (modalId === 'classifiedModal') {
+                document.getElementById('classifiedForm').reset();
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Handle classified form submission
+        document.getElementById('classifiedForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newAd = {
+                id: classifieds.length + 1,
+                title: document.getElementById('adTitle').value,
+                category: document.getElementById('adCategory').value,
+                price: parseFloat(document.getElementById('adPrice').value),
+                description: document.getElementById('adDescription').value,
+                poster: document.getElementById('adPoster').value,
+                contact: document.getElementById('adContact').value,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            classifieds.unshift(newAd);
+            displayClassifieds();
+            closeModal('classifiedModal');
+            
+            alert('Your ad has been posted successfully!');
+        });
+    </script>
+</body>
+</html>
